@@ -12,8 +12,8 @@
 
 | SLI | SLO | Lý do chọn ngưỡng này |
 | :--- | :--- | :--- |
-| p95 latency `/ask` | `< 500 ms` | Đảm bảo 95% người dùng nhận phản hồi dưới 0.5s (mock LLM base ~120–180ms + retrieval ~20ms), tránh để tail latency âm thầm làm giảm trải nghiệm |
-| Error rate `/ask` | `< 2.0%` | Cho phép sai số upstream nhỏ (`MOCK_ERROR_RATE=0.01` ~1%), vẫn giữ error budget 2% để cảnh báo sớm khi upstream lỗi bất thường |
+| p95 latency `/ask` | `≤ 500 ms` | Đảm bảo 95% request nhận phản hồi trong tối đa 500 ms (mock LLM base ~120–180ms + retrieval ~20ms), tránh để tail latency âm thầm làm giảm trải nghiệm |
+| Error rate `/ask` | `≤ 2.0%` | Cho phép sai số upstream nhỏ (`MOCK_ERROR_RATE=0.01` ~1%), vẫn giữ error budget 2% để cảnh báo sớm khi upstream lỗi bất thường |
 | Accuracy trên golden dataset | `≥ 85%` (mục tiêu chất lượng: `100%` không regression) | Đảm bảo agent trả lời đúng các câu hỏi cốt lõi trước khi deploy; mọi PR làm giảm accuracy so với baseline sẽ bị chặn merge |
 
 ---
@@ -25,7 +25,7 @@
 | Concurrency | RPS | p50 (ms) | p95 (ms) | p99 (ms) | Error rate | SLO |
 | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
 | 1 | 4.08 | 191.5 | 221.2 | 1703.8 | 0.33% | ✅ PASS |
-| 10 | 38.09 | 191.0 | 221.2 | 1696.4 | 2.00% | ✅ PASS |
+| 10 | 38.09 | 191.0 | 221.2 | 1696.4 | 2.00% | ✅ PASS (chạm ngưỡng lỗi) |
 | 50 | 68.38 | 283.1 | 1563.8 | 2315.7 | 0.67% | ❌ FAIL (p95 > 500ms) |
 | 100 | 44.14 | 956.9 | 4133.5 | 4634.8 | 0.00% | ❌ FAIL (p95 > 500ms) |
 
