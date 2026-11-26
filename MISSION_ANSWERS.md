@@ -182,7 +182,8 @@ Content-Type: application/json
 
 ### Exercise 3.1: Deploy Agent Part 6 lên Railway
 
-- **Public URL:** *(sẽ điền ngay sau khi tạo domain trên Railway — xem thêm `DEPLOYMENT.md`)*
+- **Public URL:** https://k5-l3b-day14-phamthehung-2a202603778-deployment-production.up.railway.app
+- **Chi tiết triển khai & lệnh kiểm tra:** xem [DEPLOYMENT.md](DEPLOYMENT.md)
 - **Screenshots:** `screenshots/dashboard.png`, `screenshots/running.png`, `screenshots/test.png`
 
 ### So sánh `railway.toml` vs `render.yaml`
@@ -439,3 +440,6 @@ Kết quả thực tế (đạt **12/12 tiêu chí · 43/43 checks**, Docker ima
 - **CP3 (Part 4):** Hỏi trợ lý AI phân tích `auth.py`, `rate_limiter.py`, `cost_guard.py` trong `04-api-gateway/`, chạy thử cả bản `develop` (API Key: 401/403/200) và bản `production` (JWT `student`/`demo123` + vòng lặp kích hoạt `429 Too Many Requests`), che token và ghi kết quả vào `MISSION_ANSWERS.md`.
 - **CP4 (Part 5):** Hỏi trợ lý AI giải thích liveness vs readiness và stateless design, chạy kiểm tra `/health`, `/ready`, `SIGTERM` trên `05-scaling-reliability/develop/`, scale 3 instance với `-p k5-day14-scaling` và chạy `test_stateless.py` xác minh cả 3 instance cùng chia sẻ 10 tin nhắn qua Redis, sau đó dọn stack bằng `down -v`.
 - **CP5 (Part 6):** Hỏi trợ lý AI gợi ý hoàn thiện các `TODO` trong `06-lab-complete/` (`app/config.py`, `redis_client.py`, `auth.py`, `rate_limiter.py`, `cost_guard.py`, `main.py`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example`, `railway.toml`, `render.yaml`) theo đúng hợp đồng trong `06-lab-complete/README.md`, không sửa `check_production_ready.py`. Đã tự chạy đầy đủ `python3 check_production_ready.py` trong WSL2 với Docker và xác minh đạt `PASS 12/12` (43/43 checks).
+- **CP6 (Part 3):** Hỏi trợ lý AI hướng dẫn deploy `06-lab-complete/` lên Railway kèm Redis và phân tích `cloudbuild.yaml`/`service.yaml` + so sánh `railway.toml` vs `render.yaml`. Đã tự deploy trên Railway, cấu hình `AGENT_API_KEY` và `REDIS_URL` trên dashboard, tự chạy 4 lệnh `curl` xác nhận `200 / 200 / 401 / 200`, lưu đủ 3 ảnh vào `screenshots/` và tạo `DEPLOYMENT.md`.
+- **CP7 (Part 7 Bước 1):** Chạy trực tiếp 7 bài load test (`c=1,10,50,100` và `MOCK_SLOW_RATE=0,0.03,0.1`) cùng eval v1/v2 trên Ubuntu WSL2; hỏi trợ lý AI gợi ý bổ sung 2 entry `jwt` và `hpa` vào `KNOWLEDGE_BASE` trong `mock_llm.py`, sau đó tự chạy lại eval đạt `23/23 (100.0%)`, 0 regression (`✅ PASS`), copy 10 file JSON vào `reports/` và đối chiếu điền khớp 100% số liệu vào `BENCHMARK_REPORT.md`.
+- **CP8 (Part 7 Bước 2):** Sửa lỗi thiếu `ENV PYTHONUSERBASE=/home/agent/.local` trong `06-lab-complete/benchmark-observability/production/Dockerfile`, chạy stack Observability với `-p k5-day14-observability`, chạy Locust headless (`scale=1` và `scale=3`, 100 users, 2 phút) xuất `scale_1_stats.csv` và `scale_3_stats.csv`, tự mở trình duyệt chụp đủ 4 ảnh (Grafana, Jaeger slow/error trace, Prometheus Alerts với 2 alert cùng firing), đối chiếu `trace_id` với JSON log và hoàn thiện `BENCHMARK_REPORT.md`, sau đó dọn stack Docker bằng `down -v`.
